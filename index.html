@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍭 Банк Марка - Семейный Банк</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 50%, #45B7D1 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 2em;
+            animation: floatAround 8s ease-in-out infinite;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(10deg); }
+            50% { transform: translate(-20px, -50px) rotate(-5deg); }
+            75% { transform: translate(-40px, -20px) rotate(5deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: bounceIn 1s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: white;
+            text-shadow: 4px 4px 0px #FF6B6B, 8px 8px 0px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: wiggle 3s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+
+        .qr-button {
+            background: white;
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .qr-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .login-screen {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .user-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .user-button {
+            padding: 20px;
+            border: 3px solid #e0e0e0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .user-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .banker-button {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+            border: none;
+            font-size: 1.4em;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+            50% { box-shadow: 0 0 40px rgba(255,215,0,0.8); }
+        }
+
+        .pin-section {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .pin-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .pin-dot.filled {
+            background: #4ECDC4;
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(78,205,196,0.5);
+        }
+
+        .numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .numpad button {
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.5em;
+            font-weight: 700;
+            cursor: pointer;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .numpad button:hover {
+            transform: scale(1.1);
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .dashboard {
+            display: none;
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .balance {
+            font-size: 3em;
+            font-weight: 800;
+            animation: countUp 1s ease;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+        }
+
+        .menu-item .icon {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlide 0.4s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: #2ed573;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ffa502;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 2000;
+            animation: slideInRight 0.3s ease;
+            max-width: 350px;
+            display: none;
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .qr-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        #qrcode {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+
+        .server-url {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            word-break: break-all;
+            margin: 20px 0;
+            font-size: 1.2em;
+            user-select: all;
+        }
+
+        .coin-animation {
+            position: fixed;
+            font-size: 3em;
+            animation: coinDrop 1s ease-in forwards;
+            pointer-events: none;
+            z-index: 3000;
+        }
+
+        @keyframes coinDrop {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        select, input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+
+        select:focus, input:focus {
+            border-color: #4ECDC4;
+            outline: none;
+            box-shadow: 0 0 20px rgba(78,205,196,0.3);
+        }
+
+        .reward-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .reward-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(240,147,251,0.4);
+        }
+
+        .reward-card.locked {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .reward-card.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .withdraw-code {
+            font-size: 3em;
+            font-weight: 800;
+            color: #667eea;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        .banker-only {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%) !important;
+            border: 3px solid #FFD700 !important;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        .history-item.income {
+            border-left: 5px solid #2ed573;
+        }
+
+        .history-item.expense {
+            border-left: 5px solid #ff4757;
+        }
+    </style>
+</head>
+<body>
+    <div id="floatingEmojis"></div>
+    <div class="notification" id="notification"></div>
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🍭 Банк Марка</h1>
+            <div class="qr-button" onclick="showQRCode()">
+                📱 Показать QR-код
+            </div>
+        </div>
+
+        <div class="login-screen" id="loginScreen">
+            <h2 style="text-align: center;">🎪 Выбери аккаунт</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Нажми на своё имя и введи секретный код
+            </p>
+            
+            <div class="user-grid" id="userGrid"></div>
+            
+            <div class="pin-section" id="pinSection" style="display: none;">
+                <h3 id="pinTitle">Введи секретный код</h3>
+                <div class="pin-dots" id="pinDots">
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                    <div class="pin-dot"></div>
+                </div>
+                <div class="numpad" id="numpad"></div>
+                <button class="btn btn-danger" onclick="cancelPin()" style="margin-top: 15px; width: 100%;">
+                    ← Назад
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+            <div class="dashboard-header">
+                <div>
+                    <h2 id="userName">👤 Пользователь</h2>
+                    <div class="balance" id="userBalance">$0</div>
+                </div>
+                <button class="btn btn-danger" onclick="logout()">🚪 Выйти</button>
+            </div>
+
+            <div class="menu" id="menuGrid"></div>
+            <div id="dynamicContent"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script>
+        // ============ КОНФИГУРАЦИЯ ============
+        const CONFIG = {
+            users: {
+                'Алевтина': { pin: '111', avatar: '👧', color: '#FF6B6B' },
+                'Алиса': { pin: '222', avatar: '👩', color: '#4ECDC4' },
+                'Софья': { pin: '333', avatar: '👱‍♀️', color: '#45B7D1' },
+                'Агата': { pin: '444', avatar: '👶', color: '#96CEB4' },
+                'Марк': { pin: '000', avatar: '👨‍💼', color: '#FFD700', isBanker: true }
+            },
+            rewards: [
+                { name: '🍩 Пончик', cost: 10000, emoji: '🍩' },
+                { name: '🍫 Шоколадка', cost: 15500, emoji: '🍫' },
+                { name: '🧃 Сок + Маршмеллоу', cost: 25000, emoji: '🧃' },
+                { name: '🥤 Газировка + $100 + Пончик', cost: 50000, emoji: '🥤' }
+            ],
+            services: [
+                { name: 'Принесла игрушку', reward: 200, emoji: '🧸' },
+                { name: 'Помогла убраться', reward: 150, emoji: '🧹' },
+                { name: 'Рассказала стих', reward: 100, emoji: '📝' },
+                { name: 'Нарисовала рисунок', reward: 250, emoji: '🎨' },
+                { name: 'Спела песенку', reward: 175, emoji: '🎵' },
+                { name: 'Помощь на кухне', reward: 300, emoji: '🍳' },
+                { name: 'Бонус от банкира!', reward: 500, emoji: '🎁' },
+                { name: 'Супер-бонус!', reward: 1000, emoji: '🌟' }
+            ]
+        };
+
+        let state = {
+            currentUser: null,
+            pinAttempt: '',
+            selectedUser: null,
+            isBankerDay: false,
+            pendingWithdrawals: [],
+            auctionItems: [
+                { name: '🧸 Плюшевый мишка', currentBid: 500, minBid: 100, bidder: null },
+                { name: '🎨 Набор красок', currentBid: 300, minBid: 50, bidder: null },
+                { name: '📚 Книга сказок', currentBid: 400, minBid: 75, bidder: null }
+            ]
+        };
+
+        // ============ БАЗА ДАННЫХ ============
+        function getDB() {
+            let db = localStorage.getItem('familyBankDB');
+            if (!db) {
+                db = {
+                    users: {},
+                    transactions: []
+                };
+                Object.keys(CONFIG.users).forEach(name => {
+                    db.users[name] = {
+                        balance: name === 'Марк' ? 20000000 : 2000,
+                        history: []
+                    };
+                });
+                saveDB(db);
+            } else {
+                db = JSON.parse(db);
+            }
+            return db;
+        }
+
+        function saveDB(db) {
+            localStorage.setItem('familyBankDB', JSON.stringify(db));
+        }
+
+        // ============ УВЕДОМЛЕНИЯ ============
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : '📢';
+            notification.innerHTML = `<div style="font-size: 1.2em;">${icon}</div><div>${message}</div>`;
+            notification.className = 'notification show';
+            setTimeout(() => { notification.className = 'notification'; }, 3000);
+        }
+
+        // ============ АНИМАЦИИ ============
+        function createCoinAnimation() {
+            const coin = document.createElement('div');
+            coin.className = 'coin-animation';
+            coin.textContent = ['💰', '💎', '🪙', '💵', '💶'][Math.floor(Math.random() * 5)];
+            coin.style.left = Math.random() * 80 + 10 + '%';
+            coin.style.top = '-50px';
+            document.body.appendChild(coin);
+            setTimeout(() => coin.remove(), 1000);
+        }
+
+        function createFloatingEmojis() {
+            const container = document.getElementById('floatingEmojis');
+            const emojis = ['🌟', '💎', '🎈', '🎀', '🌈', '💫', '🦄', '🍭', '🎪', '✨'];
+            for (let i = 0; i < 5; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.top = Math.random() * 100 + '%';
+                emoji.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(emoji);
+            }
+        }
+
+        // ============ АУТЕНТИФИКАЦИЯ ============
+        function showPinPad(username) {
+            state.selectedUser = username;
+            state.pinAttempt = '';
+            document.getElementById('pinSection').style.display = 'block';
+            document.getElementById('pinTitle').textContent = `🔐 Код для ${username}`;
+            updatePinDots();
+            document.getElementById('pinSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updatePinDots() {
+            const dots = document.getElementById('pinDots').querySelectorAll('.pin-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('filled', index < state.pinAttempt.length);
+            });
+        }
+
+        function enterPin(digit) {
+            if (state.pinAttempt.length < 3) {
+                state.pinAttempt += digit;
+                updatePinDots();
+                if (state.pinAttempt.length === 3) setTimeout(() => verifyPin(), 300);
+            }
+        }
+
+        function clearPin() {
+            state.pinAttempt = state.pinAttempt.slice(0, -1);
+            updatePinDots();
+        }
+
+        function cancelPin() {
+            state.pinAttempt = '';
+            state.selectedUser = null;
+            document.getElementById('pinSection').style.display = 'none';
+            updatePinDots();
+        }
+
+        function verifyPin() {
+            const correctPin = CONFIG.users[state.selectedUser].pin;
+            if (state.pinAttempt === correctPin) {
+                login(state.selectedUser);
+                cancelPin();
+            } else {
+                showNotification('❌ Неверный код! Попробуй ещё раз', 'error');
+                state.pinAttempt = '';
+                updatePinDots();
+                document.getElementById('pinSection').classList.add('shake');
+                setTimeout(() => document.getElementById('pinSection').classList.remove('shake'), 500);
+            }
+        }
+
+        function login(username) {
+            state.currentUser = username;
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            updateDashboard();
+            renderMenu();
+            document.getElementById('dynamicContent').innerHTML = '';
+        }
+
+        function logout() {
+            state.currentUser = null;
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+
+        // ============ ИНТЕРФЕЙС ============
+        function updateDashboard() {
+            const db = getDB();
+            const user = db.users[state.currentUser];
+            const config = CONFIG.users[state.currentUser];
+            document.getElementById('userName').textContent = `${config.avatar} ${state.currentUser}${config.isBanker ? ' 👑' : ''}`;
+            document.getElementById('userBalance').textContent = `$${user.balance.toLocaleString()}`;
+            document.getElementById('userBalance').style.animation = 'none';
+            setTimeout(() => document.getElementById('userBalance').style.animation = 'countUp 1s ease', 10);
+        }
+
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            const isBanker = CONFIG.users[state.currentUser].isBanker;
+            
+            let menuItems = [];
+            
+            if (isBanker) {
+                // Меню банкира
+                menuItems = [
+                    { icon: '💸', text: 'Перевести деньги', action: 'showBankerTransfer', cls: '' },
+                    { icon: '🎁', text: 'Выдать награду', action: 'showBankerReward', cls: 'banker-only' },
+                    { icon: '🏧', text: 'Снять со счёта', action: 'showBankerWithdraw', cls: '' },
+                    { icon: '💰', text: 'Взять деньги', action: 'showTakeMoney', cls: 'banker-only' },
+                    { icon: '🎪', text: 'Аукцион игрушек', action: 'showAuction', cls: '' },
+                    { icon: '🏆', text: 'Копить на приз', action: 'showRewards', cls: '' },
+                    { icon: '📊', text: 'История', action: 'showHistory', cls: '' },
+                    { icon: '🎉', text: 'День банкира', action: 'toggleBankerDay', cls: 'banker-only' }
+                ];
+            } else {
+                // Меню девочек
+                menuItems = [
+                    { icon: '💸', text: 'Перевести сестре', action: 'showTransfer', cls: '' },
+                    { icon: '🏧', text: 'Снять деньги', action: 'showWithdraw', cls: '' },
+                    { icon: '🎪', text: 'Аукцион игрушек', action: 'showAuction', cls: '' },
+                    { icon: '🏆', text: 'Копить на приз', action: 'showRewards', cls: '' },
+                    { icon: '📊', text: 'История', action: 'showHistory', cls: '' }
+                ];
+            }
+            
+            menuGrid.innerHTML = menuItems.map(item => `
+                <div class="menu-item ${item.cls}" onclick="${item.action}()">
+                    <span class="icon">${item.icon}</span>
+                    ${item.text}
+                </div>
+            `).join('');
+        }
+
+        // ============ ФУНКЦИИ БАНКИРА ============
+        function showBankerTransfer() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            
+            let options = '';
+            Object.keys(CONFIG.users).forEach(name => {
+                if (name !== 'Марк') {
+                    options += `<option value="${name}">${CONFIG.users[name].avatar} ${name} - $${db.users[name].balance.toLocaleString()}</option>`;
+                }
+            });
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px; animation: slideUp 0.4s ease;">
+                    <h3>💸 Перевод денег (Банкир)</h3>
+                    <select id="transferRecipient">${options}</select>
+                    <input type="number" id="transferAmount" min="1" placeholder="Сумма ($)">
+                    <input type="text" id="transferDesc" placeholder="За что? (например: за игрушку)">
+                    <button class="btn btn-primary" onclick="executeBankerTransfer()" style="width: 100%; margin-top: 15px;">
+                        🚀 Отправить деньги
+                    </button>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function executeBankerTransfer() {
+            const recipient = document.getElementById('transferRecipient').value;
+            const amount = parseInt(document.getElementById('transferAmount').value);
+            const description = document.getElementById('transferDesc').value || 'Перевод от банкира';
+            
+            if (!amount || amount <= 0) {
+                showNotification('Введи сумму!', 'error');
+                return;
+            }
+            
+            const db = getDB();
+            
+            if (db.users['Марк'].balance < amount) {
+                showNotification('У банкира недостаточно денег! 💸', 'error');
+                return;
+            }
+            
+            db.users['Марк'].balance -= amount;
+            db.users[recipient].balance += amount;
+            
+            const date = new Date().toLocaleString();
+            db.users['Марк'].history.push({ type: 'expense', amount, description: `Перевод ${recipient}: ${description}`, to: recipient, date });
+            db.users[recipient].history.push({ type: 'income', amount, description: `От банкира: ${description}`, from: 'Марк', date });
+            
+            saveDB(db);
+            updateDashboard();
+            document.getElementById('dynamicContent').innerHTML = '';
+            
+            for (let i = 0; i < 10; i++) setTimeout(() => createCoinAnimation(), i * 100);
+            showNotification(`✅ $${amount.toLocaleString()} отправлено ${recipient}!`);
+        }
+
+        function showBankerReward() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            
+            let userOptions = '';
+            Object.keys(CONFIG.users).forEach(name => {
+                if (name !== 'Марк') {
+                    userOptions += `<option value="${name}">${CONFIG.users[name].avatar} ${name} - $${db.users[name].balance.toLocaleString()}</option>`;
+                }
+            });
+            
+            let servicesHTML = CONFIG.services.map((service, i) => `
+                <div class="reward-card" onclick="selectRewardUser('${service.name}', ${service.reward})" 
+                     style="animation: slideUp 0.4s ease; animation-delay: ${i * 0.05}s;">
+                    <div style="font-size: 3em;">${service.emoji}</div>
+                    <h3>${service.name}</h3>
+                    <div style="font-size: 1.5em; font-weight: 800;">+$${service.reward}</div>
+                </div>
+            `).join('');
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px;">
+                    <h3>🎁 Выдать награду (Только банкир)</h3>
+                    <p style="color: #666;">Выбери кому и за что выдать награду:</p>
+                    <select id="rewardRecipient" style="margin: 15px 0;">${userOptions}</select>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 15px;">
+                        ${servicesHTML}
+                    </div>
+                    <div id="customReward" style="margin-top: 20px; padding: 20px; background: white; border-radius: 15px;">
+                        <h4>✨ Или своя сумма:</h4>
+                        <input type="number" id="customAmount" placeholder="Своя сумма ($)" min="1">
+                        <input type="text" id="customDesc" placeholder="За что?">
+                        <button class="btn btn-success" onclick="giveCustomReward()" style="width: 100%; margin-top: 10px;">
+                            🎁 Выдать свою награду
+                        </button>
+                    </div>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectRewardUser(serviceName, reward) {
+            const recipient = document.getElementById('rewardRecipient').value;
+            if (!recipient) {
+                showNotification('Выбери кому выдать награду!', 'error');
+                return;
+            }
+            giveReward(recipient, serviceName, reward);
+        }
+
+        function giveReward(recipient, serviceName, reward) {
+            const db = getDB();
+            const finalReward = state.isBankerDay ? reward * 2 : reward;
+            
+            if (db.users['Марк'].balance < finalReward) {
+                showNotification('У банкира недостаточно денег!', 'error');
+                return;
+            }
+            
+            db.users['Марк'].balance -= finalReward;
+            db.users[recipient].balance += finalReward;
+            
+            const date = new Date().toLocaleString();
+            const desc = `${serviceName}${state.isBankerDay ? ' (День банкира x2!)' : ''}`;
+            db.users['Марк'].history.push({ type: 'expense', amount: finalReward, description: `Награда ${recipient}: ${desc}`, to: recipient, date });
+            db.users[recipient].history.push({ type: 'income', amount: finalReward, description: `Награда: ${desc}`, from: 'Марк', date });
+            
+            saveDB(db);
+            updateDashboard();
+            
+            for (let i = 0; i < 15; i++) setTimeout(() => createCoinAnimation(), i * 80);
+            showNotification(`🎉 ${recipient} получила $${finalReward.toLocaleString()} за "${serviceName}"!`);
+        }
+
+        function giveCustomReward() {
+            const recipient = document.getElementById('rewardRecipient').value;
+            const amount = parseInt(document.getElementById('customAmount').value);
+            const desc = document.getElementById('customDesc').value || 'Своя награда';
+            
+            if (!recipient) { showNotification('Выбери получателя!', 'error'); return; }
+            if (!amount || amount <= 0) { showNotification('Введи сумму!', 'error'); return; }
+            
+            giveReward(recipient, desc, amount);
+        }
+
+        function showTakeMoney() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            const currentBalance = db.users['Марк'].balance;
+            const maxTake = 100000000 - currentBalance;
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px; animation: slideUp 0.4s ease;">
+                    <h3>💰 Взять деньги (Банкир)</h3>
+                    <p style="color: #666;">Текущий баланс: <strong>$${currentBalance.toLocaleString()}</strong></p>
+                    <p style="color: #666;">Максимум можно взять: <strong>$${maxTake.toLocaleString()}</strong> (до $100,000,000)</p>
+                    <div style="margin: 20px 0;">
+                        <label>Сколько взять? ($)</label>
+                        <input type="number" id="takeAmount" min="1" max="${maxTake}" placeholder="Сумма">
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0;">
+                        <button class="btn btn-primary" onclick="quickTake(1000000)">+$1 млн</button>
+                        <button class="btn btn-primary" onclick="quickTake(5000000)">+$5 млн</button>
+                        <button class="btn btn-primary" onclick="quickTake(10000000)">+$10 млн</button>
+                    </div>
+                    <button class="btn btn-warning" onclick="executeTakeMoney()" style="width: 100%; margin-top: 15px;">
+                        💰 Взять деньги
+                    </button>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickTake(amount) {
+            document.getElementById('takeAmount').value = amount;
+        }
+
+        function executeTakeMoney() {
+            const amount = parseInt(document.getElementById('takeAmount').value);
+            const db = getDB();
+            const currentBalance = db.users['Марк'].balance;
+            
+            if (!amount || amount <= 0) {
+                showNotification('Введи сумму!', 'error');
+                return;
+            }
+            
+            if (currentBalance + amount > 100000000) {
+                showNotification('Нельзя иметь больше $100,000,000! Максимум можно взять: $' + (100000000 - currentBalance).toLocaleString(), 'error');
+                return;
+            }
+            
+            db.users['Марк'].balance += amount;
+            
+            const date = new Date().toLocaleString();
+            db.users['Марк'].history.push({ type: 'income', amount, description: 'Пополнение счета банкира', date });
+            
+            saveDB(db);
+            updateDashboard();
+            
+            for (let i = 0; i < 20; i++) setTimeout(() => createCoinAnimation(), i * 50);
+            showNotification(`💰 Банкир взял $${amount.toLocaleString()}! Баланс: $${db.users['Марк'].balance.toLocaleString()}`);
+            
+            document.getElementById('dynamicContent').innerHTML = '';
+        }
+
+        function showBankerWithdraw() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            
+            let options = '';
+            Object.keys(CONFIG.users).forEach(name => {
+                if (name !== 'Марк') {
+                    options += `<option value="${name}">${CONFIG.users[name].avatar} ${name} - $${db.users[name].balance.toLocaleString()}</option>`;
+                }
+            });
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px; animation: slideUp 0.4s ease;">
+                    <h3>🏧 Снять деньги со счета</h3>
+                    <select id="withdrawUser">${options}</select>
+                    <input type="number" id="withdrawAmountBanker" min="1" placeholder="Сумма для снятия ($)">
+                    <button class="btn btn-danger" onclick="executeBankerWithdraw()" style="width: 100%; margin-top: 15px;">
+                        🏧 Снять деньги
+                    </button>
+                    <p style="color: #666; margin-top: 15px;">Деньги спишутся со счета, выдай наличные из кассы!</p>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function executeBankerWithdraw() {
+            const user = document.getElementById('withdrawUser').value;
+            const amount = parseInt(document.getElementById('withdrawAmountBanker').value);
+            const db = getDB();
+            
+            if (!amount || amount <= 0) { showNotification('Введи сумму!', 'error'); return; }
+            if (db.users[user].balance < amount) { showNotification('Недостаточно денег на счету!', 'error'); return; }
+            
+            db.users[user].balance -= amount;
+            
+            const date = new Date().toLocaleString();
+            db.users[user].history.push({ type: 'expense', amount, description: 'Снятие наличных', date });
+            
+            saveDB(db);
+            updateDashboard();
+            
+            showNotification(`🏧 Снято $${amount.toLocaleString()} со счета ${user}. Выдай наличные!`);
+            document.getElementById('dynamicContent').innerHTML = '';
+        }
+
+        // ============ ФУНКЦИИ ДЕВОЧЕК ============
+        function showTransfer() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            
+            let options = '';
+            Object.keys(CONFIG.users).forEach(name => {
+                if (name !== state.currentUser) {
+                    options += `<option value="${name}">${CONFIG.users[name].avatar} ${name}</option>`;
+                }
+            });
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px; animation: slideUp 0.4s ease;">
+                    <h3>💸 Перевести деньги</h3>
+                    <select id="transferRecipient">${options}</select>
+                    <input type="number" id="transferAmount" min="1" max="${db.users[state.currentUser].balance}" placeholder="Сумма ($)">
+                    <input type="text" id="transferDesc" placeholder="За что?">
+                    <button class="btn btn-primary" onclick="executeTransfer()" style="width: 100%; margin-top: 15px;">
+                        🚀 Отправить
+                    </button>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function executeTransfer() {
+            const recipient = document.getElementById('transferRecipient').value;
+            const amount = parseInt(document.getElementById('transferAmount').value);
+            const description = document.getElementById('transferDesc').value || 'Перевод';
+            
+            if (!amount || amount <= 0) { showNotification('Введи сумму!', 'error'); return; }
+            
+            const db = getDB();
+            
+            if (db.users[state.currentUser].balance < amount) {
+                showNotification('Недостаточно денег! 💸', 'error');
+                return;
+            }
+            
+            db.users[state.currentUser].balance -= amount;
+            db.users[recipient].balance += amount;
+            
+            const date = new Date().toLocaleString();
+            db.users[state.currentUser].history.push({ type: 'expense', amount, description: `Перевод ${recipient}: ${description}`, to: recipient, date });
+            db.users[recipient].history.push({ type: 'income', amount, description: `От ${state.currentUser}: ${description}`, from: state.currentUser, date });
+            
+            saveDB(db);
+            updateDashboard();
+            document.getElementById('dynamicContent').innerHTML = '';
+            
+            for (let i = 0; i < 5; i++) setTimeout(() => createCoinAnimation(), i * 100);
+            showNotification(`✅ $${amount.toLocaleString()} отправлено ${recipient}!`);
+        }
+
+        function showWithdraw() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            const withdrawCode = Math.floor(1000 + Math.random() * 9000);
+            
+            // Сохраняем запрос на снятие
+            state.pendingWithdrawals.push({
+                user: state.currentUser,
+                code: withdrawCode,
+                timestamp: Date.now()
+            });
+            localStorage.setItem('pendingWithdrawals', JSON.stringify(state.pendingWithdrawals));
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px; text-align: center; animation: bounceIn 0.6s ease;">
+                    <h3>🏧 Снятие наличных</h3>
+                    <div style="font-size: 5em; margin: 20px 0;">🏧</div>
+                    <p>Твой код для банкира:</p>
+                    <div class="withdraw-code">${withdrawCode}</div>
+                    <p style="color: #666; margin-top: 15px;">
+                        Покажи этот код банкиру Марку!<br>
+                        Он снимет деньги с твоего счета и выдаст наличные.
+                    </p>
+                    <button class="btn btn-primary" onclick="document.getElementById('dynamicContent').innerHTML=''" style="margin-top: 15px;">
+                        👍 Понятно
+                    </button>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAuction() {
+            const content = document.getElementById('dynamicContent');
+            
+            let auctionHTML = state.auctionItems.map((item, index) => `
+                <div style="background: white; padding: 20px; border-radius: 20px; margin: 15px 0; 
+                            box-shadow: 0 5px 15px rgba(0,0,0,0.1); animation: slideUp 0.4s ease; 
+                            animation-delay: ${index * 0.1}s;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <div style="font-size: 3em;">${item.name.split(' ')[0]}</div>
+                            <h3>${item.name}</h3>
+                            <div style="color: #667eea; font-weight: 800; font-size: 1.3em;">
+                                Текущая ставка: $${item.currentBid.toLocaleString()}
+                            </div>
+                            ${item.bidder ? `<div>Лидирует: ${item.bidder}</div>` : '<div style="color: #666;">Ставок пока нет</div>'}
+                        </div>
+                        <button class="btn btn-primary" onclick="placeBid(${index})">
+                            Ставка +$${item.minBid}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px;">
+                    <h3>🎪 Аукцион игрушек!</h3>
+                    ${auctionHTML}
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function placeBid(itemIndex) {
+            const item = state.auctionItems[itemIndex];
+            const db = getDB();
+            const newBid = item.currentBid + item.minBid;
+            
+            if (db.users[state.currentUser].balance < newBid) {
+                showNotification('Недостаточно денег для ставки! 💸', 'error');
+                return;
+            }
+            
+            if (item.bidder === state.currentUser) {
+                showNotification('Ты уже лидируешь в этом аукционе!', 'error');
+                return;
+            }
+            
+            if (item.bidder) {
+                db.users[item.bidder].balance += item.currentBid;
+                db.users[item.bidder].history.push({
+                    type: 'income', amount: item.currentBid,
+                    description: `Возврат ставки за ${item.name}`, date: new Date().toLocaleString()
+                });
+            }
+            
+            db.users[state.currentUser].balance -= newBid;
+            db.users[state.currentUser].history.push({
+                type: 'expense', amount: newBid,
+                description: `Ставка на ${item.name}`, date: new Date().toLocaleString()
+            });
+            
+            item.currentBid = newBid;
+            item.bidder = state.currentUser;
+            
+            saveDB(db);
+            updateDashboard();
+            showAuction();
+            showNotification(`🎯 Ставка $${newBid.toLocaleString()} за ${item.name}!`);
+        }
+
+        function showRewards() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            
+            let rewardsHTML = CONFIG.rewards.map((reward, index) => {
+                const canAfford = db.users[state.currentUser].balance >= reward.cost;
+                return `
+                    <div class="reward-card ${canAfford ? '' : 'locked'}" 
+                         ${canAfford ? `onclick="buyReward('${reward.name}', ${reward.cost})"` : ''}
+                         style="animation: slideUp 0.4s ease; animation-delay: ${index * 0.1}s;">
+                        <div style="font-size: 4em;">${reward.emoji}</div>
+                        <h3>${reward.name}</h3>
+                        <div style="font-size: 1.5em; font-weight: 800;">$${reward.cost.toLocaleString()}</div>
+                        ${canAfford ? '<div>🎯 Нажми чтобы купить!</div>' : '<div>🔒 Недостаточно денег</div>'}
+                    </div>
+                `;
+            }).join('');
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px;">
+                    <h3>🏆 Копи на большую награду!</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                        ${rewardsHTML}
+                    </div>
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function buyReward(rewardName, cost) {
+            const db = getDB();
+            
+            if (db.users[state.currentUser].balance < cost) {
+                showNotification('Недостаточно денег! 💸', 'error');
+                return;
+            }
+            
+            if (confirm(`Купить "${rewardName}" за $${cost.toLocaleString()}?`)) {
+                db.users[state.currentUser].balance -= cost;
+                db.users[state.currentUser].history.push({
+                    type: 'expense', amount: cost,
+                    description: `Покупка: ${rewardName}`, date: new Date().toLocaleString()
+                });
+                
+                saveDB(db);
+                updateDashboard();
+                
+                for (let i = 0; i < 20; i++) setTimeout(() => createCoinAnimation(), i * 50);
+                showNotification(`🎉 Ты купил(а) "${rewardName}"! Поздравляем!`);
+                showRewards();
+            }
+        }
+
+        function showHistory() {
+            const db = getDB();
+            const content = document.getElementById('dynamicContent');
+            const history = db.users[state.currentUser].history.slice().reverse();
+            
+            let historyHTML = history.length === 0 ? 
+                '<p style="text-align: center; color: #666;">История пуста</p>' :
+                history.map(item => `
+                    <div class="history-item ${item.type}">
+                        <div>
+                            <strong>${item.description}</strong><br>
+                            <small>${item.date}</small>
+                        </div>
+                        <div style="font-weight: 800; color: ${item.type === 'income' ? '#2ed573' : '#ff4757'}">
+                            ${item.type === 'income' ? '+' : '-'}$${item.amount.toLocaleString()}
+                        </div>
+                    </div>
+                `).join('');
+            
+            content.innerHTML = `
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 20px;">
+                    <h3>📊 История операций</h3>
+                    ${historyHTML}
+                </div>
+            `;
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleBankerDay() {
+            if (!CONFIG.users[state.currentUser].isBanker) return;
+            
+            state.isBankerDay = !state.isBankerDay;
+            
+            if (state.isBankerDay) {
+                showNotification('🌟 ДЕНЬ БАНКИРА АКТИВИРОВАН! Все награды x2!', 'success');
+                for (let i = 0; i < 30; i++) setTimeout(() => createCoinAnimation(), i * 100);
+            } else {
+                showNotification('День банкира завершён', 'info');
+            }
+        }
+
+        // ============ QR КОД ============
+        function showQRCode() {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+            const url = window.location.href.split('?')[0];
+            
+            modalContent.innerHTML = `
+                <h3 style="text-align: center;">📱 Отсканируй QR-код</h3>
+                <div class="qr-container">
+                    <div id="qrcode"></div>
+                    <p style="margin-top: 15px;">Или открой ссылку:</p>
+                    <div class="server-url">${url}</div>
+                    <button class="btn btn-primary" onclick="copyLink('${url}')">📋 Копировать ссылку</button>
+                </div>
+                <button class="btn btn-danger" onclick="closeModal()" style="width: 100%; margin-top: 15px;">Закрыть</button>
+            `;
+            
+            modal.classList.add('show');
+            
+            setTimeout(() => {
+                new QRCode(document.getElementById('qrcode'), {
+                    text: url,
+                    width: 250,
+                    height: 250
+                });
+            }, 100);
+        }
+
+        function copyLink(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                showNotification('📋 Ссылка скопирована!');
+            }).catch(() => {
+                showNotification('Не удалось скопировать', 'error');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // ============ ИНИЦИАЛИЗАЦИЯ ============
+        function renderUserButtons() {
+            const userGrid = document.getElementById('userGrid');
+            userGrid.innerHTML = '';
+            
+            Object.keys(CONFIG.users).forEach(username => {
+                const config = CONFIG.users[username];
+                const button = document.createElement('button');
+                button.className = `user-button ${config.isBanker ? 'banker-button' : ''}`;
+                button.innerHTML = `${config.avatar} ${username}${config.isBanker ? ' 👑' : ''}`;
+                button.onclick = () => showPinPad(username);
+                userGrid.appendChild(button);
+            });
+        }
+
+        function createNumpad() {
+            const numpad = document.getElementById('numpad');
+            numpad.innerHTML = '';
+            
+            for (let i = 1; i <= 9; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i;
+                btn.onclick = () => enterPin(i.toString());
+                numpad.appendChild(btn);
+            }
+            
+            const clearBtn = document.createElement('button');
+            clearBtn.textContent = '⌫';
+            clearBtn.onclick = clearPin;
+            numpad.appendChild(clearBtn);
+            
+            const zeroBtn = document.createElement('button');
+            zeroBtn.textContent = '0';
+            zeroBtn.onclick = () => enterPin('0');
+            numpad.appendChild(zeroBtn);
+            
+            const enterBtn = document.createElement('button');
+            enterBtn.textContent = '✓';
+            enterBtn.style.background = '#2ed573';
+            enterBtn.style.color = 'white';
+            enterBtn.onclick = verifyPin;
+            numpad.appendChild(enterBtn);
+        }
+
+        function init() {
+            createFloatingEmojis();
+            renderUserButtons();
+            createNumpad();
+            
+            // Закрытие модального окна по клику вне его
+            document.getElementById('modal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
